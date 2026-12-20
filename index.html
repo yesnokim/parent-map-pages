@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>어디까지 · 대구 이동 시간 지도</title>
-  <script type="module" crossorigin src="/parent-map-pages/assets/index-DG79q6wa.js"></script>
-  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-BpLaWBNC.css">
+  <script type="module" crossorigin src="/parent-map-pages/assets/index-DDWJBUwr.js"></script>
+  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-tp5htvtf.css">
 </head>
 <body>
 <div id="map" aria-label="대구 이동 가능 범위 지도"></div>
@@ -33,7 +33,11 @@
 <h3>왜 도달 범위가 다를까요?</h3>
 <p id="reason"></p><div id="criteria"></div></div></div></aside>
 <div id="filters">
-<div id="schools" role="group" aria-label="학교 표시"><i data-lucide="school"></i></div>
+<div id="schools" role="group" aria-label="학교 표시">
+  <i data-lucide="school"></i>
+  <button id="schoolToggle" aria-label="학교 선택" aria-expanded="false" aria-controls="schoolLevels"><i data-lucide="school"></i></button>
+  <div id="schoolLevels"></div>
+</div>
 <button id="showPrices" aria-pressed="false"><i data-lucide="coins"></i>실거래가</button>
 <button id="showBuildings" aria-pressed="true"><i data-lucide="building-2"></i>건물명</button>
 <button id="showMetro" aria-pressed="true"><i data-lucide="train-front"></i>지하철 노선</button>
@@ -53,10 +57,16 @@
 <p>지도에서 선택한 지점의 주소 조회에 OpenStreetMap Nominatim을 사용합니다. 선택한 좌표가 전송되며 가까운 도로나 건물의 주소가 표시될 수 있습니다.</p>
 <p>대구 도심과 인근 지역을 다룹니다. 외곽에서 범위가 잘릴 수 있고, 지도에 없는 주소는 직접 지정해야 합니다.</p>
 <small><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17020190531110010104913&amp;infSeq=3" target="_blank">나이스 학교기본정보</a> · 2026.11.30 · 남/여 표시가 없는 중·고교는 공학<br><a href="https://schoolzone.emac.kr/publicData/publicDataList.do" target="_blank">한국교육시설안전원 학구도</a> · 2026.09.20<br><a href="https://www.data.go.kr/data/15050946/fileData.do" target="_blank">대구광역시 시내버스 정류소</a> · 국가교통DB GTFS<br>도로·장소·철도 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Geofabrik<br><a href="https://www.data.go.kr/data/15054183/fileData.do" target="_blank">대구 달서구 공동주택 현황</a> · 아파트명 일부 수록<br>일반지도 OpenFreeMap · 위성영상 Esri</small></dialog>
-<button id="priceKey" hidden aria-haspopup="dialog">
+<div id="priceKey" hidden>
   <b id="priceTitle"></b><span id="priceBase"></span>
-  <strong>조건 변경 ›</strong>
-</button>
+  <div class="quickPrice" role="group" aria-label="가격 기준">
+    <button id="quickTotal">총매매가</button><button id="quickUnit">평당가</button>
+  </div>
+  <div class="quickPrice" role="group" aria-label="전용면적">
+    <button id="quickUnder" aria-label="전용 85㎡ 이하">85㎡ 이하</button><button id="quickAll" aria-label="전체 면적 (85㎡ 초과 포함)">전체 면적</button>
+  </div>
+  <button id="priceDetails" aria-haspopup="dialog">상세 설정 ›</button>
+</div>
 <div id="priceLegend" hidden><b id="priceUnit"></b><div id="priceTicks"></div></div>
 <dialog id="priceDialog" aria-labelledby="priceHeading">
   <h3 id="priceHeading">대구 아파트 매매 실거래가</h3>
