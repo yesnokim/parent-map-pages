@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>어디까지 · 대구 이동 시간 지도</title>
-  <script type="module" crossorigin src="/parent-map-pages/assets/index-CwZUR_rT.js"></script>
-  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-BWoZ8-XO.css">
+  <script type="module" crossorigin src="/parent-map-pages/assets/index-7VuNBTVw.js"></script>
+  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-BpLaWBNC.css">
 </head>
 <body>
 <div id="map" aria-label="대구 이동 가능 범위 지도"></div>
@@ -32,15 +32,8 @@
 <div id="guide"><div id="bands" aria-label="도착 시간 범례"></div><div id="legendEnds"></div>
 <h3>왜 도달 범위가 다를까요?</h3>
 <p id="reason"></p><div id="criteria"></div></div></div></aside>
-<button id="foldTools" aria-expanded="true" aria-controls="filters priceKey sheetBody">접기 ⌃</button>
-<div id="schoolMenu" hidden role="group" aria-label="학교 표시">
-  <label><input type="checkbox" data-kind="초">초등학교</label>
-  <label><input type="checkbox" data-kind="중">중학교</label>
-  <label><input type="checkbox" data-kind="고">고등학교</label>
-  <label><input type="checkbox" data-kind="대">대학교</label>
-</div>
 <div id="filters">
-<button id="schools" aria-expanded="false" aria-controls="schoolMenu"><i data-lucide="school"></i><span>학교</span><span id="schoolBadges"></span><i data-lucide="chevron-down"></i></button>
+<div id="schools" role="group" aria-label="학교 표시"><i data-lucide="school"></i></div>
 <button id="showPrices" aria-pressed="false"><i data-lucide="coins"></i>실거래가</button>
 <button id="showBuildings" aria-pressed="true"><i data-lucide="building-2"></i>건물명</button>
 <button id="showMetro" aria-pressed="true"><i data-lucide="train-front"></i>지하철 노선</button>
