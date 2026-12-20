@@ -3,12 +3,18 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>어디까지 · 대구 이동 시간 지도</title>
-  <script type="module" crossorigin src="/parent-map-pages/assets/index-BgGAy4V3.js"></script>
-  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-DgTIeFHu.css">
+  <script type="module" crossorigin src="/parent-map-pages/assets/index-CVpB8mkQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-Cj6S-nYe.css">
 </head>
 <body>
 <div id="map" aria-label="대구 이동 가능 범위 지도"></div>
 <aside>
+<div id="sheetBar">
+  <button id="grip" aria-controls="sheetBody"><span id="sheetTitle"></span><span id="sheetArea"></span></button>
+  <button id="sheetExpand" aria-controls="sheetBody">크게</button>
+  <button id="sheetToggle" aria-controls="sheetBody">접기</button>
+</div>
+<div id="sheetBody">
 <header><span class="brand"><i data-lucide="layers"></i></span>어디까지<span class="city">대구</span><button id="reset"><i data-lucide="rotate-ccw"></i>초기화</button><button id="info" aria-label="서비스 안내"><i data-lucide="circle-help"></i></button></header>
 <section>
 <form><label for="place">출발지</label><button type="button" id="pick"><i data-lucide="map-pin"></i>지도에서 선택</button>
@@ -23,9 +29,9 @@
 <button id="run" aria-pressed="true"><i data-lucide="eye-off"></i><i data-lucide="eye"></i><span>도달 범위 숨기기</span></button>
 </section>
 <button id="summary"><span class="swatch"></span><span id="description">도로망 불러오는 중…</span><b id="area"></b><i data-lucide="chevron-down"></i></button>
-<div id="guide"><div id="bands" aria-label="5분 단위 도착 시간 범례"></div><div id="legendEnds"></div>
+<div id="guide"><div id="bands" aria-label="도착 시간 범례"></div><div id="legendEnds"></div>
 <h3>왜 도달 범위가 다를까요?</h3>
-<p id="reason"></p><div id="criteria"></div></div></aside>
+<p id="reason"></p><div id="criteria"></div></div></div></aside>
 <div id="filters">
 
 <button data-kind="초" aria-pressed="false">초등학교</button><button data-kind="중" aria-pressed="false">중학교</button><button data-kind="고" aria-pressed="false">고등학교</button><button data-kind="대" aria-pressed="false">대학교</button>
