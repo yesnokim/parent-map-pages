@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>어디까지 · 대구 이동 시간 지도</title>
-  <script type="module" crossorigin src="/parent-map-pages/assets/index-_DSFe-rd.js"></script>
-  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-C3YoqJwc.css">
+  <script type="module" crossorigin src="/parent-map-pages/assets/index-DGCAGal_.js"></script>
+  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-D6xvdmzF.css">
 </head>
 <body>
 <div id="map" aria-label="대구 이동 가능 범위 지도"></div>
@@ -35,6 +35,7 @@
 <div id="filters">
 
 <button data-kind="초" aria-pressed="false">초등학교</button><button data-kind="중" aria-pressed="false">중학교</button><button data-kind="고" aria-pressed="false">고등학교</button><button data-kind="대" aria-pressed="false">대학교</button>
+<button id="showPrices" aria-pressed="false">실거래가</button>
 <button id="showBuildings" aria-pressed="true">건물명</button>
 <button id="showMetro" aria-pressed="true"><i data-lucide="train-front"></i>지하철 노선</button>
 <button id="showBus" aria-pressed="true"><i data-lucide="bus-front"></i>정류장</button>
@@ -52,4 +53,25 @@
 <p>초등학교를 켜고 학교 또는 구역을 누르면 연결된 통학구역을 볼 수 있습니다. 공동·일방 구역의 배정 조건은 교육지원청 고시를 확인하세요. 대학은 주요 캠퍼스만 표시합니다.</p>
 <p>지도에서 선택한 지점의 주소 조회에 OpenStreetMap Nominatim을 사용합니다. 선택한 좌표가 전송되며 가까운 도로나 건물의 주소가 표시될 수 있습니다.</p>
 <p>대구 도심과 인근 지역을 다룹니다. 외곽에서 범위가 잘릴 수 있고, 지도에 없는 주소는 직접 지정해야 합니다.</p>
-<small><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17020190531110010104913&amp;infSeq=3" target="_blank">나이스 학교기본정보</a> · 2026.11.30 · 남/여 표시가 없는 중·고교는 공학<br><a href="https://schoolzone.emac.kr/publicData/publicDataList.do" target="_blank">한국교육시설안전원 학구도</a> · 2026.09.20<br><a href="https://www.data.go.kr/data/15050946/fileData.do" target="_blank">대구광역시 시내버스 정류소</a> · 국가교통DB GTFS<br>도로·장소·철도 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Geofabrik<br><a href="https://www.data.go.kr/data/15054183/fileData.do" target="_blank">대구 달서구 공동주택 현황</a> · 아파트명 일부 수록<br>일반지도 OpenFreeMap · 위성영상 Esri</small></dialog></body></html>
+<small><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17020190531110010104913&amp;infSeq=3" target="_blank">나이스 학교기본정보</a> · 2026.11.30 · 남/여 표시가 없는 중·고교는 공학<br><a href="https://schoolzone.emac.kr/publicData/publicDataList.do" target="_blank">한국교육시설안전원 학구도</a> · 2026.09.20<br><a href="https://www.data.go.kr/data/15050946/fileData.do" target="_blank">대구광역시 시내버스 정류소</a> · 국가교통DB GTFS<br>도로·장소·철도 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Geofabrik<br><a href="https://www.data.go.kr/data/15054183/fileData.do" target="_blank">대구 달서구 공동주택 현황</a> · 아파트명 일부 수록<br>일반지도 OpenFreeMap · 위성영상 Esri</small></dialog>
+<button id="priceKey" hidden aria-haspopup="dialog">
+  <b id="priceTitle"></b><span id="priceBase"></span>
+  <span id="priceScale"></span><span id="priceTicks"></span><strong>조건 변경 ›</strong>
+</button>
+<dialog id="priceDialog" aria-labelledby="priceHeading">
+  <h3 id="priceHeading">대구 아파트 매매 실거래가</h3>
+  <div id="priceMode" role="group" aria-label="가격 기준"><button id="totalPrice" aria-pressed="true">총매매가</button><button id="unitPrice" aria-pressed="false">평당가 · 전용면적</button></div>
+  <label>계약 기간<select id="priceMonths"><option value="12">최근 1년</option><option value="6">최근 6개월</option></select></label>
+  <div id="sizeRange"><b>전용면적</b><input type="number" min="0" max="280" step="any" value="0" id="sizeMin" aria-label="최소 면적"><span id="leftBound">~</span><input type="number" min="0" max="280" step="any" value="280" id="sizeMax" aria-label="최대 면적">㎡</div>
+  <div id="areaSlider">
+    <input type="range" min="0" max="280" step="1" value="0" id="minGrip" aria-label="전용면적 하한">
+    <input type="range" min="0" max="280" step="1" value="280" id="maxGrip" aria-label="전용면적 상한">
+    <span>85㎡</span>
+  </div>
+  <div id="areaQuick"><button id="allAreas">전체</button><button id="under85">85㎡ 이하</button><button id="over85">85㎡ 초과</button></div>
+  <p id="priceCount" aria-live="polite"></p>
+  <p><span id="priceNote">단지별 매매가 산술평균과 거래 건수입니다.</span> 대구 중위가보다 낮을수록 파란색, 높을수록 빨간색이 짙어집니다. 범례 양끝은 중위가의 40% 이하와 160% 이상입니다. 지도 이동과 도달 시간은 기준을 바꾸지 않습니다.</p>
+  <p id="priceSource"></p>
+  <small><a href="https://www.data.go.kr/data/15126468/openapi.do" target="_blank" rel="noopener">국토교통부 아파트 매매 API</a> · <a href="https://github.com/gerald0704/apt-data/tree/e13a3c974764b23d8dcc9a5f5385dc170741047e" target="_blank" rel="noopener">자료 수집본</a><br>수집본 면적 정밀도 0.01㎡ · 해제 신고 반영분 제외 · 계약일 기준 참고용. 일부 단지와 최근 신고가 누락될 수 있으며 공식 통계가 아닙니다.</small>
+  <button id="priceDone">지도에서 보기</button>
+</dialog></body></html>
