@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>어디까지 · 대구 이동 시간 지도</title>
-  <script type="module" crossorigin src="/parent-map-pages/assets/index-BkmFWq4g.js"></script>
-  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-a5UOCiSF.css">
+  <script type="module" crossorigin src="/parent-map-pages/assets/index-VI7fNcLn.js"></script>
+  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-DgTIeFHu.css">
 </head>
 <body>
 <div id="map" aria-label="대구 이동 가능 범위 지도"></div>
@@ -18,12 +18,14 @@
 <div id="modes"><button data-mode="car"><i data-lucide="car-front"></i>자동차</button><button data-mode="walk" aria-pressed="true"><i data-lucide="footprints"></i>도보</button><button data-mode="transit"><i data-lucide="bus-front"></i>도보+대중교통</button></div>
 <div id="vehicles" hidden><button id="bus" aria-pressed="true"><i data-lucide="bus-front"></i>버스</button><button id="rail" aria-pressed="true"><i data-lucide="train-front"></i>지하철</button></div>
 <div class="time"><label for="minutes">이동 시간</label><strong><output>15</output>분</strong></div>
-<input type="range" id="minutes" min="1" max="60" value="15">
-<div id="presets"><button>5분</button><button>10분</button><button>15분</button><button>30분</button><button>60분</button></div>
+<input type="range" id="minutes" min="5" step="5" max="60" value="15">
+<div id="presets"><button>5분</button><button>10분</button><button>15분</button><button>20분</button><button>25분</button><button>30분</button><button>35분</button><button>40분</button><button>45분</button><button>50분</button><button>55분</button><button>60분</button></div>
 <button id="run" aria-pressed="true"><i data-lucide="eye-off"></i><i data-lucide="eye"></i><span>도달 범위 숨기기</span></button>
 </section>
 <button id="summary"><span class="swatch"></span><span id="description">도로망 불러오는 중…</span><b id="area"></b><i data-lucide="chevron-down"></i></button>
-<div id="criteria"></div></aside>
+<div id="guide"><div id="bands" aria-label="5분 단위 도착 시간 범례"></div><div id="legendEnds"></div>
+<h3>왜 도달 범위가 다를까요?</h3>
+<p id="reason"></p><div id="criteria"></div></div></aside>
 <div id="filters">
 
 <button data-kind="초" aria-pressed="false">초등학교</button><button data-kind="중" aria-pressed="false">중학교</button><button data-kind="고" aria-pressed="false">고등학교</button><button data-kind="대" aria-pressed="false">대학교</button>
@@ -44,4 +46,4 @@
 <p>초등학교를 켜고 학교 또는 구역을 누르면 연결된 통학구역을 볼 수 있습니다. 공동·일방 구역의 배정 조건은 교육지원청 고시를 확인하세요. 대학은 주요 캠퍼스만 표시합니다.</p>
 <p>지도에서 선택한 지점의 주소 조회에 OpenStreetMap Nominatim을 사용합니다. 선택한 좌표가 전송되며 가까운 도로나 건물의 주소가 표시될 수 있습니다.</p>
 <p>대구 도심과 인근 지역을 다룹니다. 외곽에서 범위가 잘릴 수 있고, 지도에 없는 주소는 직접 지정해야 합니다.</p>
-<small><a href="https://schoolzone.emac.kr/publicData/publicDataList.do" target="_blank">한국교육시설안전원 학구도</a> · 2026.09.20<br><a href="https://www.data.go.kr/data/15050946/fileData.do" target="_blank">대구광역시 시내버스 정류소</a> · 국가교통DB GTFS<br>도로·장소·철도 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Geofabrik<br><a href="https://www.data.go.kr/data/15054183/fileData.do" target="_blank">대구 달서구 공동주택 현황</a> · 아파트명 일부 수록<br>일반지도 OpenFreeMap · 위성영상 Esri</small></dialog></body></html>
+<small><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17020190531110010104913&amp;infSeq=3" target="_blank">나이스 학교기본정보</a> · 2026.11.30 · 남/여 표시가 없는 중·고교는 공학<br><a href="https://schoolzone.emac.kr/publicData/publicDataList.do" target="_blank">한국교육시설안전원 학구도</a> · 2026.09.20<br><a href="https://www.data.go.kr/data/15050946/fileData.do" target="_blank">대구광역시 시내버스 정류소</a> · 국가교통DB GTFS<br>도로·장소·철도 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Geofabrik<br><a href="https://www.data.go.kr/data/15054183/fileData.do" target="_blank">대구 달서구 공동주택 현황</a> · 아파트명 일부 수록<br>일반지도 OpenFreeMap · 위성영상 Esri</small></dialog></body></html>
