@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>어디까지 · 대구·경산 이동 시간 지도</title>
-  <script type="module" crossorigin src="/parent-map-pages/assets/index-CoxiUGIw.js"></script>
-  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-Cu3Z6k_L.css">
+  <script type="module" crossorigin src="/parent-map-pages/assets/index-Dhti97u2.js"></script>
+  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-C_vNXWSC.css">
 </head>
 <body>
 <div id="map" aria-label="대구·경산 이동 가능 범위 지도"></div>
@@ -39,7 +39,7 @@
   <div id="schoolLevels"></div>
 </div>
 <button id="showPrices" aria-pressed="false"><i data-lucide="coins"></i>실거래가</button>
-<button id="rangeSwitch" role="switch" aria-checked="false"><i data-lucide="radar"></i>도달 범위<span aria-hidden="true"></span></button>
+<button id="rangeSwitch" role="switch" aria-checked="false"><i data-lucide="radar"></i><b>도달 범위<strong id="rangeMinutes"></strong></b><span aria-hidden="true"></span></button>
 <button id="showBuildings" aria-pressed="true"><i data-lucide="building-2"></i>건물명</button>
 <button id="showMetro" aria-pressed="true"><i data-lucide="train-front"></i>지하철 노선</button>
 <button id="showBus" aria-pressed="true"><i data-lucide="bus-front"></i>정류장</button>
@@ -55,12 +55,12 @@
 <p>주소나 장소를 검색하거나 PC에서 지도를 우클릭하거나 모바일에서 지도를 눌러 출발지를 정하세요. 색칠된 영역은 선택한 시간 안에 갈 수 있는 곳의 추정 범위입니다.</p>
 <p>도보는 시속 4.8km, 자동차는 도로 종류별 평균 속도와 일방통행을 적용합니다. 실시간 정체, 신호, 회전 제한은 반영하지 않습니다.</p>
 <p>도보+대중교통은 걷기와 선택한 버스·지하철의 승차, 대기, 환승 시간을 더해 계산합니다. 실시간 정보와 출발 시각별 배차는 반영하지 않습니다. 우클릭한 지점의 거리는 계산된 경로를 따른 추정치입니다.</p>
-<p>경산시 교통정보센터의 노선과 정류장 순서(2026.12.21 조회)를 반영했습니다. 나머지 대구 노선은 대구시 정류소 자료(2026년 9월)와 2023년 국가교통DB 운행표를 연결했습니다.</p>
+<p>대구는 <a href="https://tagobus.com/city/22" target="_blank" rel="noopener">국토교통부 TAGO 기반 타고버스</a>, 경산과 두 지역 공통 노선은 경산시 교통정보센터의 정류장 순서를 사용합니다(2026.12.21 조회).</p>
 <p>버스 구간 시간은 과거 운행표와 정류장 간 거리로 추정합니다. 승차마다 대기 6분을 가정해 배차가 드문 노선에서는 도달 범위가 실제보다 넓을 수 있습니다. <a href="https://its.gbgs.go.kr/bis.web/timetable.do" target="_blank" rel="noopener">경산시 시간표</a> · <a href="https://its.gbgs.go.kr/bis.web/notice.do" target="_blank" rel="noopener">노선 변경 공지</a></p>
 <p>초등학교를 켜고 학교 또는 구역을 누르면 연결된 통학구역을 볼 수 있습니다. 공동·일방 구역의 배정 조건은 교육지원청 고시를 확인하세요. 대학은 주요 캠퍼스만 표시합니다.</p>
 <p>지도에서 선택한 지점의 주소 조회에 OpenStreetMap Nominatim을 사용합니다. 선택한 좌표가 전송되며 가까운 도로나 건물의 주소가 표시될 수 있습니다.</p>
 <p>대구와 경산 및 인근 지역을 다룹니다. 외곽에서 범위가 잘릴 수 있고, 지도에 없는 주소는 직접 지정해야 합니다.</p>
-<small><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17020190531110010104913&amp;infSeq=3" target="_blank">나이스 학교기본정보</a> · 2026.11.30 · 남/여 표시가 없는 중·고교는 공학<br><a href="https://schoolzone.emac.kr/publicData/publicDataList.do" target="_blank">한국교육시설안전원 학구도</a> · 2026.09.20<br><a href="https://www.data.go.kr/data/15050946/fileData.do" target="_blank">대구광역시 시내버스 정류소</a> · 국가교통DB GTFS · <a href="https://its.gbgs.go.kr/bis.web/search.do?tp=bis" target="_blank" rel="noopener">경산시 교통정보센터</a><br>도로·장소·철도 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Geofabrik<br><a href="https://www.data.go.kr/data/15054183/fileData.do" target="_blank">대구 달서구 공동주택 현황</a> · 아파트명 일부 수록<br>일반지도 OpenFreeMap · 위성영상 Esri</small></dialog>
+<small><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17020190531110010104913&amp;infSeq=3" target="_blank">나이스 학교기본정보</a> · 2026.11.30 · 남/여 표시가 없는 중·고교는 공학<br><a href="https://schoolzone.emac.kr/publicData/publicDataList.do" target="_blank">한국교육시설안전원 학구도</a> · 2026.09.20<br><a href="https://www.data.go.kr/data/15050946/fileData.do" target="_blank">대구광역시 시내버스 정류소</a> · <a href="https://www.data.go.kr/data/15106249/fileData.do" target="_blank">한국교통안전공단 정류장</a> · 국가교통DB GTFS · <a href="https://its.gbgs.go.kr/bis.web/search.do?tp=bis" target="_blank" rel="noopener">경산시 교통정보센터</a><br>도로·장소·철도 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Geofabrik<br><a href="https://www.data.go.kr/data/15054183/fileData.do" target="_blank">대구 달서구 공동주택 현황</a> · 아파트명 일부 수록<br>일반지도 OpenFreeMap · 위성영상 Esri</small></dialog>
 <div id="priceKey" hidden>
   <b id="priceTitle"></b><span id="priceBase"></span>
   <div class="quickPrice" role="group" aria-label="가격 기준">
