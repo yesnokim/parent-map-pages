@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>어디까지 · 대구·경산 이동 시간 지도</title>
-  <script type="module" crossorigin src="/parent-map-pages/assets/index-BeOU0-Au.js"></script>
-  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-CgXRMIBZ.css">
+  <script type="module" crossorigin src="/parent-map-pages/assets/index-yJZrJf4x.js"></script>
+  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-CI0eWLKz.css">
 </head>
 <body>
 <div id="map" aria-label="대구·경산 이동 가능 범위 지도"></div>
-<div id="academyScale" hidden>학원 밀집도<span>낮음</span><i></i><span>높음</span></div>
+<div id="academyScale" hidden><div id="densityKey">학원 밀집도<span>낮음</span><i></i><span>높음</span></div><button id="densityFold" class="panelFold" aria-expanded="true" aria-label="학원 밀집도 범례 접기" aria-controls="densityKey"><span>밀집도</span><i data-lucide="chevron-down"></i></button></div>
 <aside>
 <div id="sheetBar">
   <button id="grip" aria-controls="sheetBody"><span id="sheetTitle"></span><span id="sheetArea"></span></button>
   <button id="sheetExpand" aria-controls="sheetBody">크게</button>
-  <button id="sheetToggle" aria-controls="sheetBody">접기</button>
+  <button id="sheetToggle" aria-controls="sheetBody"><span>접기</span><i data-lucide="chevron-down"></i></button>
 </div>
 <div id="sheetBody">
 <header><span class="brand"><i data-lucide="layers"></i></span>어디까지<span class="city">대구·경산</span><button id="reset"><i data-lucide="rotate-ccw"></i>초기화</button><button id="info" aria-label="서비스 안내"><i data-lucide="circle-help"></i></button></header>
@@ -66,11 +66,11 @@
 <p>대구와 경산 및 인근 지역을 다룹니다. 외곽에서 범위가 잘릴 수 있고, 지도에 없는 주소는 직접 지정해야 합니다.</p>
 <small><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17020190531110010104913&amp;infSeq=3" target="_blank">나이스 학교기본정보</a> · 2026.11.30 · 남/여 표시가 없는 중·고교는 공학<br><a href="https://schoolzone.emac.kr/publicData/publicDataList.do" target="_blank">한국교육시설안전원 학구도</a> · 2026.09.20<br><a href="https://www.data.go.kr/data/15050946/fileData.do" target="_blank">대구광역시 시내버스 정류소</a> · <a href="https://www.data.go.kr/data/15106249/fileData.do" target="_blank">한국교통안전공단 정류장</a> · 국가교통DB GTFS · <a href="https://its.gbgs.go.kr/bis.web/search.do?tp=bis" target="_blank" rel="noopener">경산시 교통정보센터</a><br>도로·장소·철도 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL) · Geofabrik<br><a href="https://www.data.go.kr/data/15054183/fileData.do" target="_blank">대구 달서구 공동주택 현황</a> · 아파트명 일부 수록<br>일반지도 OpenFreeMap · 위성영상 Esri</small></dialog>
 <div id="priceKey" hidden>
-  <b id="priceTitle"></b><span id="priceBase"></span>
-  <div class="quickPrice" role="group" aria-label="가격 기준">
+  <div id="priceHeader"><b id="priceTitle"></b><button id="priceFold" class="panelFold" aria-expanded="true" aria-label="실거래가 설정과 범례 접기" aria-controls="priceTitle priceBase priceModeQuick priceSizeQuick priceDetails priceLegend"><span>총매매가</span><i data-lucide="chevron-down"></i></button></div><span id="priceBase"></span>
+  <div id="priceModeQuick" class="quickPrice" role="group" aria-label="가격 기준">
     <button id="quickTotal">총매매가</button><button id="quickUnit">평당가</button>
   </div>
-  <div class="quickPrice" role="group" aria-label="전용면적">
+  <div id="priceSizeQuick" class="quickPrice" role="group" aria-label="전용면적">
     <button id="quickUnder" aria-label="전용 85㎡ 이하">85㎡ 이하</button><button id="quickAll" aria-label="전체 면적 (85㎡ 초과 포함)">전체 면적</button>
   </div>
   <button id="priceDetails" aria-haspopup="dialog">상세 설정 ›</button>
