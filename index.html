@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>어디까지 · 대구·경산 이동 시간 지도</title>
-  <script type="module" crossorigin src="/parent-map-pages/assets/index-Dkz8s1Wj.js"></script>
+  <script type="module" crossorigin src="/parent-map-pages/assets/index-Dfqq0-Rs.js"></script>
   <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-CtlWSVMu.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
 <div class="time"><label for="minutes">이동 시간</label><strong><output>15</output>분</strong></div>
 <input type="range" id="minutes" min="5" step="5" max="60" value="15">
 <div id="presets"><button>10분</button><button>20분</button><button>30분</button><button>40분</button><button>50분</button><button>60분</button></div>
-<button id="run" aria-pressed="true"><i data-lucide="eye-off"></i><i data-lucide="eye"></i><span>도달 범위 숨기기</span></button>
+<button id="run" aria-pressed="true"><i data-lucide="eye-off"></i><i data-lucide="eye"></i><span>도달 범위와 핀 숨기기</span></button>
 </section>
 <button id="summary"><span class="swatch"></span><span id="description">도로망 불러오는 중…</span><b id="area"></b><i data-lucide="chevron-down"></i></button>
 <div id="guide"><div id="bands" aria-label="도착 시간 범례"></div><div id="legendEnds"></div>
@@ -63,7 +63,7 @@
 <button id="locate" aria-label="내 위치"><i data-lucide="locate-fixed"></i></button><div><button id="plus" aria-label="확대"><i data-lucide="plus"></i></button><button id="minus" aria-label="축소"><i data-lucide="minus"></i></button></div><button id="fit" aria-label="범위 전체 보기"><i data-lucide="maximize"></i></button></div></nav>
 <div id="toast" role="status" hidden></div>
 <dialog><button id="close" aria-label="닫기"><i data-lucide="x"></i></button><h3>대구·경산 이동 시간 지도</h3>
-<p>주소나 장소를 검색하거나 PC에서 지도를 우클릭하거나 모바일에서 지도를 눌러 출발지를 정하세요. 색칠된 영역은 선택한 시간 안에 갈 수 있는 곳의 추정 범위입니다.</p>
+<p>주소나 장소를 검색하거나 PC에서 지도를 우클릭하거나 모바일에서 지도를 눌러 출발지를 정하세요. 색칠된 영역은 선택한 시간 안에 갈 수 있는 곳의 추정 범위입니다. 도달 범위를 끄면 출발지 핀과 이름표도 숨겨지며, 다시 켜면 같은 위치에 표시됩니다.</p>
 <p>도보는 시속 4.8km, 자동차는 도로 종류별 평균 속도와 일방통행을 적용합니다. 실시간 정체, 신호, 회전 제한은 반영하지 않습니다.</p>
 <p>도보+대중교통은 걷기와 선택한 버스·지하철의 승차, 대기, 환승 시간을 더해 계산합니다. 실시간 정보와 출발 시각별 배차는 반영하지 않습니다. 우클릭한 지점의 거리는 계산된 경로를 따른 추정치입니다.</p>
 <p>대구는 <a href="https://tagobus.com/city/22" target="_blank" rel="noopener">국토교통부 TAGO 기반 타고버스</a>, 경산과 두 지역 공통 노선은 경산시 교통정보센터의 정류장 순서를 사용합니다(2026.12.21 조회).</p>
