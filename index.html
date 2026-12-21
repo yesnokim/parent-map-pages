@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>어디까지 · 대구·경산 이동 시간 지도</title>
-  <script type="module" crossorigin src="/parent-map-pages/assets/index-Dhti97u2.js"></script>
-  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-C_vNXWSC.css">
+  <script type="module" crossorigin src="/parent-map-pages/assets/index-BeOU0-Au.js"></script>
+  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-CgXRMIBZ.css">
 </head>
 <body>
 <div id="map" aria-label="대구·경산 이동 가능 범위 지도"></div>
+<div id="academyScale" hidden>학원 밀집도<span>낮음</span><i></i><span>높음</span></div>
 <aside>
 <div id="sheetBar">
   <button id="grip" aria-controls="sheetBody"><span id="sheetTitle"></span><span id="sheetArea"></span></button>
@@ -38,6 +39,7 @@
   <button id="schoolToggle" aria-label="학교 선택" aria-expanded="false" aria-controls="schoolLevels"><i data-lucide="school"></i></button>
   <div id="schoolLevels"></div>
 </div>
+<button id="showAcademies" aria-pressed="false"><i data-lucide="book-open"></i>학원가</button>
 <button id="showPrices" aria-pressed="false"><i data-lucide="coins"></i>실거래가</button>
 <button id="rangeSwitch" role="switch" aria-checked="false"><i data-lucide="radar"></i><b>도달 범위<strong id="rangeMinutes"></strong></b><span aria-hidden="true"></span></button>
 <button id="showBuildings" aria-pressed="true"><i data-lucide="building-2"></i>건물명</button>
@@ -57,6 +59,8 @@
 <p>도보+대중교통은 걷기와 선택한 버스·지하철의 승차, 대기, 환승 시간을 더해 계산합니다. 실시간 정보와 출발 시각별 배차는 반영하지 않습니다. 우클릭한 지점의 거리는 계산된 경로를 따른 추정치입니다.</p>
 <p>대구는 <a href="https://tagobus.com/city/22" target="_blank" rel="noopener">국토교통부 TAGO 기반 타고버스</a>, 경산과 두 지역 공통 노선은 경산시 교통정보센터의 정류장 순서를 사용합니다(2026.12.21 조회).</p>
 <p>버스 구간 시간은 과거 운행표와 정류장 간 거리로 추정합니다. 승차마다 대기 6분을 가정해 배차가 드문 노선에서는 도달 범위가 실제보다 넓을 수 있습니다. <a href="https://its.gbgs.go.kr/bis.web/timetable.do" target="_blank" rel="noopener">경산시 시간표</a> · <a href="https://its.gbgs.go.kr/bis.web/notice.do" target="_blank" rel="noopener">노선 변경 공지</a></p>
+<p>학원가는 노랑에서 자주색으로 갈수록 학원·교습소가 밀집한 곳입니다. 색은 확대 단계에 따른 주변 밀집도이며 공식 경계를 뜻하지 않습니다. 넓게 보면 주요 학원가에만 숫자를 표시합니다. 숫자는 주변 학원과 교습소의 합계입니다. 확대하면 주소별로 나뉩니다. 숫자를 눌러 중심에 가까운 학원 주소에서 출발하거나, 더 확대해 원하는 주소를 고르세요. 대상 학년은 별도 항목이 없어 교습과정만 표시합니다.</p>
+<p><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN19220231012134453534385&amp;infSeq=3" target="_blank" rel="noopener">나이스 학원교습소정보</a> 2026.11.30 개원 기준(휴원 제외) · <a href="https://www.data.go.kr/data/15083033/fileData.do" target="_blank" rel="noopener">소상공인시장진흥공단 상가정보</a> 2026.09.30 도로명주소 대표 좌표를 연결한 대구 7,563곳, 경산 628곳을 표시합니다. 주소 미연결 등 481곳은 제외했습니다.</p>
 <p>초등학교를 켜고 학교 또는 구역을 누르면 연결된 통학구역을 볼 수 있습니다. 공동·일방 구역의 배정 조건은 교육지원청 고시를 확인하세요. 대학은 주요 캠퍼스만 표시합니다.</p>
 <p>지도에서 선택한 지점의 주소 조회에 OpenStreetMap Nominatim을 사용합니다. 선택한 좌표가 전송되며 가까운 도로나 건물의 주소가 표시될 수 있습니다.</p>
 <p>대구와 경산 및 인근 지역을 다룹니다. 외곽에서 범위가 잘릴 수 있고, 지도에 없는 주소는 직접 지정해야 합니다.</p>
