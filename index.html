@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>어디까지 · 대구·경산 이동 시간 지도</title>
-  <script type="module" crossorigin src="/parent-map-pages/assets/index-yJZrJf4x.js"></script>
-  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-CI0eWLKz.css">
+  <script type="module" crossorigin src="/parent-map-pages/assets/index-Dkz8s1Wj.js"></script>
+  <link rel="stylesheet" crossorigin href="/parent-map-pages/assets/index-CtlWSVMu.css">
 </head>
 <body>
 <div id="map" aria-label="대구·경산 이동 가능 범위 지도"></div>
@@ -51,7 +51,16 @@
 <div id="zoneBar" hidden><span></span><button aria-label="통학구역 닫기"><i data-lucide="x"></i></button></div>
 <nav><div class="switch"><button id="normal" aria-pressed="true">일반지도</button><button id="sat">위성지도</button></div>
 <div id="metroLegend" aria-label="지하철 노선 표시"><button data-line-number="1">1호선</button><button data-line-number="2">2호선</button><button data-line-number="3">3호선</button></div>
-<div class="stack"><button id="locate" aria-label="내 위치"><i data-lucide="locate-fixed"></i></button><div><button id="plus" aria-label="확대"><i data-lucide="plus"></i></button><button id="minus" aria-label="축소"><i data-lucide="minus"></i></button></div><button id="fit" aria-label="범위 전체 보기"><i data-lucide="maximize"></i></button></div></nav>
+<div class="stack">
+<button id="northLock" aria-label="북쪽을 위로 맞추고 방향 고정" aria-pressed="false">
+  <svg class="northNeedle" viewBox="0 0 28 28" aria-hidden="true">
+    <circle cx="14" cy="14" r="12.5" fill="white" stroke="#ccd5e2" stroke-width="1.2"/>
+    <path d="M14 2.5 19.5 14 14 12.5 8.5 14Z" fill="#df3445"/>
+    <path d="M14 25.5 8.5 14 14 15.5 19.5 14Z" fill="#324664"/>
+  </svg>
+  <i data-lucide="lock-keyhole" aria-hidden="true"></i>
+</button>
+<button id="locate" aria-label="내 위치"><i data-lucide="locate-fixed"></i></button><div><button id="plus" aria-label="확대"><i data-lucide="plus"></i></button><button id="minus" aria-label="축소"><i data-lucide="minus"></i></button></div><button id="fit" aria-label="범위 전체 보기"><i data-lucide="maximize"></i></button></div></nav>
 <div id="toast" role="status" hidden></div>
 <dialog><button id="close" aria-label="닫기"><i data-lucide="x"></i></button><h3>대구·경산 이동 시간 지도</h3>
 <p>주소나 장소를 검색하거나 PC에서 지도를 우클릭하거나 모바일에서 지도를 눌러 출발지를 정하세요. 색칠된 영역은 선택한 시간 안에 갈 수 있는 곳의 추정 범위입니다.</p>
